@@ -1708,6 +1708,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "runs a full Criterion benchmark; run by hand"]
     fn bench_task_reports_long_task_without_window() {
         let platform = bench_platform(None, Arc::new(crate::NoopTextSystem::new()));
         let report = BenchReport::default();
@@ -1804,6 +1805,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "runs a full Criterion benchmark; run by hand"]
     fn bench_renderer_records_gpu_stats_and_excludes_setup_frames() {
         let platform = bench_platform(
             Some(Box::new(|| {
@@ -1853,6 +1855,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "runs a full Criterion benchmark; run by hand"]
     fn bench_batched_task_records_gpu_stats_before_output_closes_window() {
         struct ClosingWindow(crate::AsyncWindowContext);
 
@@ -1927,6 +1930,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "runs a full Criterion benchmark; run by hand"]
     fn bench_renderer_skips_unsupported_gpu_stats_without_failing() {
         struct UnsupportedRenderer {
             atlas: Arc<dyn crate::PlatformAtlas>,

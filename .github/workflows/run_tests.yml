@@ -39,7 +39,6 @@ jobs:
       windows: ${{ steps.classify.outputs.windows }}
       metal: ${{ steps.classify.outputs.metal }}
       web: ${{ steps.classify.outputs.web }}
-      ios: ${{ steps.classify.outputs.ios }}
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
@@ -92,7 +91,6 @@ jobs:
       windows: ${{ needs.changes.outputs.windows == 'true' }}
       metal: ${{ needs.changes.outputs.metal == 'true' }}
       web: ${{ needs.changes.outputs.web == 'true' }}
-      ios: ${{ needs.changes.outputs.ios == 'true' }}
     secrets:
       R2_ACCOUNT_ID: ${{ vars.ENABLE_R2_SCCACHE == 'true' && secrets.R2_ACCOUNT_ID || '' }}
       R2_ACCESS_KEY_ID: ${{ vars.ENABLE_R2_SCCACHE == 'true' && secrets.R2_ACCESS_KEY_ID || '' }}

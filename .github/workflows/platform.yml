@@ -8,7 +8,7 @@ on:
       windows: { type: boolean, required: true }
       metal: { type: boolean, required: true }
       web: { type: boolean, required: true }
-      ios: { type: boolean, required: true }
+      ios: { type: boolean, default: false }
     secrets:
       R2_ACCOUNT_ID:
         required: false
@@ -67,7 +67,9 @@ jobs:
   windows:
     if: inputs.windows
     name: Windows window
-    runs-on: namespace-profile-16x32-windows-2022-gpui
+    # Namespace's Windows runners have no desktop session, so GPUI can't open
+    # windows there. GitHub's runners log in to an interactive desktop.
+    runs-on: windows-2022
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
@@ -91,11 +93,6 @@ jobs:
             }
             $diagnostic = Get-Content -Raw $stderr
             if ($diagnostic) { Write-Host $diagnostic }
-            if ($smoke.ExitCode -ne 0 -and $diagnostic -match 'cannot open windows while headless') {
-              Write-Warning 'Windows GUI not qualified: this runner has no visible window station. Move this smoke to a desktop-capable runner.'
-              'Windows window presentation was not tested: runner started headless.' >> $env:GITHUB_STEP_SUMMARY
-              exit 0
-            }
             exit $smoke.ExitCode
           } finally {
             if (-not $smoke.HasExited) { $smoke.Kill($true) }
